@@ -549,7 +549,8 @@ class ClassicWorkspaceBuilder:
                         ),
                     },
                 )
-                self.session.kill()
+                if not append:
+                    self.session.kill()
                 raise
             finally:
                 if self.on_build_event:
